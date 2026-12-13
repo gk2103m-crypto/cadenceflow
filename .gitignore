@@ -1,0 +1,21 @@
+# Dependencies & builds
+node_modules
+node_modules/
+build/
+dist
+dist/
+coverage/
+
+# Environment & secrets
+.env
+.env.*
+src/.env
+src/.env.*
+*.env.local
+!.env.example
+
+# Local runtime data & logs
+data/*.json
+*.log
+.DS_Store
+.aistudio/

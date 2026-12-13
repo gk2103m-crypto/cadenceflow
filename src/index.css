@@ -1,0 +1,95 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Inter", system-ui, -apple-system, sans-serif;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    background-color: #eef2ff;
+    color: #0f172a;
+    transition: background-color 0.25s ease, color 0.25s ease;
+  }
+
+  html.dark body {
+    background-color: #070b19;
+    color: #f8fafc;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Soft Indigo / Violet / Sky Liquid Glass Gradient Mesh */
+.liquid-mesh-bg {
+  background-color: #eef2ff;
+  background-image:
+    radial-gradient(at 8% 12%, rgba(99, 102, 241, 0.24) 0px, transparent 52%),
+    radial-gradient(at 88% 8%, rgba(56, 189, 248, 0.26) 0px, transparent 50%),
+    radial-gradient(at 78% 82%, rgba(167, 139, 250, 0.24) 0px, transparent 52%),
+    radial-gradient(at 18% 85%, rgba(125, 211, 252, 0.2) 0px, transparent 48%),
+    linear-gradient(135deg, #f5f7ff 0%, #eef2ff 50%, #f0f9ff 100%);
+  background-attachment: fixed;
+}
+
+html.dark .liquid-mesh-bg {
+  background-color: #060916;
+  background-image:
+    radial-gradient(at 10% 14%, rgba(79, 70, 229, 0.32) 0px, transparent 52%),
+    radial-gradient(at 88% 12%, rgba(14, 165, 233, 0.24) 0px, transparent 50%),
+    radial-gradient(at 78% 84%, rgba(139, 92, 246, 0.28) 0px, transparent 54%),
+    radial-gradient(at 15% 82%, rgba(56, 189, 248, 0.16) 0px, transparent 48%),
+    linear-gradient(135deg, #060916 0%, #0b1026 50%, #080d1e 100%);
+  background-attachment: fixed;
+}
+
+/* Apple Liquid Glass + Material 3 Surface Helpers */
+.glass-card {
+  @apply bg-white/60 dark:bg-white/10 backdrop-blur-xl border border-white/40 dark:border-white/20 rounded-2xl shadow-[0_8px_30px_rgb(31,38,135,0.07)] dark:shadow-[0_8px_32px_rgb(0,0,0,0.4)] ring-1 ring-inset ring-white/40 dark:ring-white/10 transition-all duration-200;
+}
+
+.glass-subcard {
+  @apply bg-white/50 dark:bg-white/[0.06] backdrop-blur-md border border-white/30 dark:border-white/15 rounded-xl transition-all duration-200;
+}
+
+.glass-input {
+  @apply bg-white/70 dark:bg-white/10 backdrop-blur-md border border-slate-300/60 dark:border-white/20 rounded-xl text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500/60 focus:border-indigo-400 transition-all;
+}
+
+.glass-select {
+  @apply bg-white/75 dark:bg-slate-900/80 backdrop-blur-md border border-slate-300/60 dark:border-white/20 rounded-xl text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500/60 transition-all;
+}
+
+/* Custom subtle scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.35);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.55);
+}

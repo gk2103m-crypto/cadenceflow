@@ -1,0 +1,8 @@
+{
+  "name": "CadenceFlow",
+  "description": "Event-driven intelligent customer journey orchestration platform connecting AI voice calls, WhatsApp messaging, customer actions, and CRM lifecycle automation.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
